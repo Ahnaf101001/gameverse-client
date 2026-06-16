@@ -17,81 +17,84 @@ const NavBar = () => {
       .catch(console.error);
   };
 
+  const linkClass = ({ isActive }) =>
+    `flex items-center gap-1 text-xl ${isActive ? "text-indigo-400" : "text-white"} hover:text-indigo-400`;
+
   const NavLinks = (
     <>
-      <NavLink to="/">
-        <li className="text-xl text-white decoration-none hover:text-indigo-400">
-          <a><GoHome /> Home</a>
-        </li>
-      </NavLink>
-      <NavLink to="/shop">
-        <li className="text-xl text-white decoration-none hover:text-indigo-400">
-          <a><MdShoppingCart /> Shop</a>
-        </li>
-      </NavLink>
-      <NavLink to="/deals">
-        <li className="text-xl text-white decoration-none hover:text-indigo-400">
-          <a><IoMdPricetags /> Deals</a>
-        </li>
-      </NavLink>
+      <li>
+        <NavLink to="/" className={linkClass}>
+          <GoHome /> Home
+        </NavLink>
+      </li>
+      <li>
+        <NavLink to="/shop" className={linkClass}>
+          <MdShoppingCart /> Shop
+        </NavLink>
+      </li>
+      <li>
+        <NavLink to="/deals" className={linkClass}>
+          <IoMdPricetags /> Deals
+        </NavLink>
+      </li>
 
       {user && !isAdmin && (
         <>
-          <NavLink to="/profile">
-            <li className="text-xl text-white decoration-none hover:text-indigo-400">
-              <a><ImProfile /> Profile</a>
-            </li>
-          </NavLink>
-          <NavLink to="/dash_board">
-            <li className="text-xl text-white decoration-none hover:text-indigo-400">
-              <a><MdDashboardCustomize /> Dashboard</a>
-            </li>
-          </NavLink>
-          <NavLink to="/orders">
-            <li className="text-xl text-white decoration-none hover:text-indigo-400">
-              <a><FaShoppingBasket /> Orders</a>
-            </li>
-          </NavLink>
+          <li>
+            <NavLink to="/profile" className={linkClass}>
+              <ImProfile /> Profile
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/dash_board" className={linkClass}>
+              <MdDashboardCustomize /> Dashboard
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/orders" className={linkClass}>
+              <FaShoppingBasket /> Orders
+            </NavLink>
+          </li>
         </>
       )}
 
       {user && isAdmin && (
         <>
-          <NavLink to="/admin_shop">
-            <li className="text-xl text-white decoration-none hover:text-indigo-400">
-              <a><MdShoppingCart /> Admin Shop</a>
-            </li>
-          </NavLink>
-          <NavLink to="/admin_dash_board">
-            <li className="text-xl text-white decoration-none hover:text-indigo-400">
-              <a><MdDashboardCustomize /> Admin Dashboard</a>
-            </li>
-          </NavLink>
-          <NavLink to="/add_game">
-            <li className="text-xl text-white decoration-none hover:text-indigo-400">
-              <a><IoGameController /> Add Game</a>
-            </li>
-          </NavLink>
-          <NavLink to="/admin_panel">
-            <li className="text-xl text-white decoration-none hover:text-indigo-400">
-              <a><FaUserShield /> Admin Panel</a>
-            </li>
-          </NavLink>
+          <li>
+            <NavLink to="/admin_shop" className={linkClass}>
+              <MdShoppingCart /> Admin Shop
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/admin_dash_board" className={linkClass}>
+              <MdDashboardCustomize /> Admin Dashboard
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/add_game" className={linkClass}>
+              <IoGameController /> Add Game
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/admin_panel" className={linkClass}>
+              <FaUserShield /> Admin Panel
+            </NavLink>
+          </li>
         </>
       )}
     </>
   );
 
   return (
-    <div className="navbar glass mb-[100px]">
+    <div className="navbar glass mb-[60px] sm:mb-[100px]">
       <div className="navbar-start">
         <div className="dropdown">
-          <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
+          <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden text-white">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" />
             </svg>
           </div>
-          <ul tabIndex={0} className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52">
+          <ul tabIndex={0} className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-gray-900 rounded-box w-52 gap-1">
             {NavLinks}
           </ul>
         </div>
@@ -104,7 +107,7 @@ const NavBar = () => {
       </div>
 
       <div className="navbar-center hidden lg:flex">
-        <ul className="menu menu-horizontal px-1">
+        <ul className="menu menu-horizontal px-1 gap-1">
           {NavLinks}
         </ul>
       </div>
@@ -116,7 +119,7 @@ const NavBar = () => {
               <span className="badge badge-warning text-xs font-bold mr-1">ADMIN</span>
             )}
             <div tabIndex={0} role="button" className="tooltip tooltip-bottom avatar" data-tip={user.displayName || user.email}>
-              <div className="tooltip w-10 rounded-full">
+              <div className="w-10 rounded-full">
                 <img
                   className="min-w-full min-h-full"
                   alt="User Avatar"
@@ -124,21 +127,27 @@ const NavBar = () => {
                 />
               </div>
             </div>
-            <a onClick={handleLogOut} className="btn bg-indigo-400 text-xl border-2 border-indigo-400 hover:bg-white hover:border-indigo-400 hover:text-indigo-400 cursor-pointer">
+            <button
+              onClick={handleLogOut}
+              className="btn btn-sm sm:btn-md bg-indigo-400 text-sm sm:text-xl border-2 border-indigo-400 hover:bg-white hover:border-indigo-400 hover:text-indigo-400 cursor-pointer"
+            >
               Log Out
-            </a>
+            </button>
           </>
         ) : (
           <>
-            <Link to="/sign_in">
-              <a className="btn bg-indigo-400 text-xl border-2 text-white border-indigo-400 hover:bg-white hover:border-indigo-400 hover:text-indigo-400">
-                Sign Up/Sign In
-              </a>
+            <Link
+              to="/sign_in"
+              className="btn btn-sm sm:btn-md bg-indigo-400 text-sm sm:text-xl border-2 text-white border-indigo-400 hover:bg-white hover:border-indigo-400 hover:text-indigo-400 whitespace-nowrap"
+            >
+              <span className="hidden sm:inline">Sign Up/Sign In</span>
+              <span className="sm:hidden">Sign In</span>
             </Link>
-            <Link to="/admin_sign_in">
-              <a className="btn bg-yellow-500 text-xl border-2 text-white border-yellow-500 hover:bg-white hover:border-yellow-500 hover:text-yellow-500">
-                Admin
-              </a>
+            <Link
+              to="/admin_sign_in"
+              className="btn btn-sm sm:btn-md bg-yellow-500 text-sm sm:text-xl border-2 text-white border-yellow-500 hover:bg-white hover:border-yellow-500 hover:text-yellow-500"
+            >
+              Admin
             </Link>
           </>
         )}
