@@ -43,13 +43,13 @@ const requestOnce = async (path, { method, body, signedIn, timeout }) => {
 
 /**
  * Reads are retried, because the free server sleeps when idle and can take a
- * minute to wake up. Writes are sent once, so nothing is ever done twice.
+ * minute to wake up. A POST that changes nothing can pass `isRead`. Writes are sent once, so nothing is ever done twice.
  */
-export const api = async (path, { method = "GET", body, signedIn = false } = {}) => {
-  const retries = method === "GET" ? 3 : 0;
+export const api = async (path, { method = "GET", body, signedIn = false, isRead = method === "GET" } = {}) => {
+  const retries = isRead ? 3 : 0;
   for (let attempt = 0; ; attempt += 1) {
     try {
-      return await requestOnce(path, { method, body, signedIn, timeout: method === "GET" ? 40000 : 90000 });
+      return await requestOnce(path, { method, body, signedIn, timeout: isRead ? 40000 : 90000 });
     } catch (error) {
       const temporary = error.status === 0 || [502, 503, 504].includes(error.status);
       if (!temporary || attempt >= retries) throw error;

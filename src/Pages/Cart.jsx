@@ -41,7 +41,7 @@ const Cart = () => {
     if (!ids) return undefined;
     let current = true;
     setQuote({ data: null, error: null });
-    api("/checkout/quote", { method: "POST", body: { items: ids.split(","), promoCode: promo || undefined } }).then(
+    api("/checkout/quote", { method: "POST", isRead: true, body: { items: ids.split(","), promoCode: promo || undefined } }).then(
       (data) => current && setQuote({ data, error: null }),
       (problem) => {
         if (!current) return;
